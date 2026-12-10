@@ -1,0 +1,18 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local outputs & temporary files
+bat_output/
+kpro_scripts/
+*.tmp
+*.log
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db

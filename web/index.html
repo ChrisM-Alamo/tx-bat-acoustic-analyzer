@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TX Bat Acoustic Analyzer — TPWD &amp; TMN Cross-Platform Toolkit</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132d2b'/%3E%3Cpath d='M5 17c3-5 7-4 11-1 4-3 8-4 11 1-3 0-5 2-6 4-2-2-3-2-5 0-2-2-3-2-5 0-1-2-3-4-6-4z' fill='%237fd4c8'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Zero-install, privacy-first browser tool for Texas Master Naturalist and TPWD BAT Project volunteers on Windows, macOS, and Linux. Automates Kaleidoscope Pro filtering, sorting, SOP likelihood ranking, TPWD Summary Excel reports, Landowner Word reports, and GRTS species lookups."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="data/reference_data.js" defer></script>
+  <script src="ooxml.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-title">
+          <h1>Texas Bat Acoustic Analyzer</h1>
+          <p>
+            TPWD &amp; Texas Master Naturalist BAT Project SOP (2026) — Cross-platform automation for
+            Windows, macOS, and Linux.
+          </p>
+        </div>
+        <div class="privacy-note" title="All parsing and report generation happens locally in your browser.">
+          100% Local &amp; Private · Zero Install · Works on Win / Mac / Linux
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Tool workflows">
+        <button type="button" class="nav-tab active" data-tab="tab-analyze" id="nav-analyze">
+          1. Analyze KPro Output &amp; Reports
+        </button>
+        <button type="button" class="nav-tab" data-tab="tab-grts" id="nav-grts">
+          2. Curated GRTS Species Lookup (37 Chapters)
+        </button>
+        <button type="button" class="nav-tab" data-tab="tab-scripts" id="nav-scripts">
+          3. Kaleidoscope Pro vs. Lite &amp; Batch Scripts
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: POST-KPRO ANALYZER & REPORT BUILDER -->
+    <section id="tab-analyze" class="tab-panel active">
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <h2>Upload Kaleidoscope Output</h2>
+            <p>
+              Drop one or more KPro <code>id.csv</code> files, Excel exports (<code>.xlsx</code>),
+              and optional <code>idsummary.csv</code> files. NOISE rows are filtered automatically
+              while <code>NO ID</code> calls are preserved for NABat upload.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-clear-files">Clear Files</button>
+        </div>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0">
+          <p class="dropzone-title">Drag &amp; drop KPro <code>id.csv</code> or <code>.xlsx</code> files here</p>
+          <p class="dropzone-sub">or click to browse from your computer — nothing is uploaded to any server</p>
+          <span class="btn btn-primary btn-sm">Choose Files</span>
+          <input
+            type="file"
+            id="file-input"
+            multiple
+            accept=".csv,.xlsx,.xlsm,.xls"
+            style="display:none"
+          />
+        </div>
+        <div class="file-chips" id="file-chips"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <h2>Chapter, Site &amp; Landowner Metadata</h2>
+            <p>Saved automatically in your browser so you don't have to re-type chapter details.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="inp-chapter">TMN Chapter Name</label>
+            <input type="text" id="inp-chapter" placeholder="e.g. Alamo Area, Hill Country, Blackland Prairie" />
+          </div>
+          <div class="field">
+            <label for="inp-analyst">Analyst Name(s)</label>
+            <input type="text" id="inp-analyst" placeholder="e.g. Jane Doe" />
+          </div>
+          <div class="field">
+            <label for="inp-landowner">Landowner Full Name</label>
+            <input type="text" id="inp-landowner" placeholder="e.g. John Smith" />
+          </div>
+          <div class="field">
+            <label for="inp-title">Landowner Title (optional)</label>
+            <input type="text" id="inp-title" placeholder="e.g. Ranch Manager" />
+          </div>
+          <div class="field">
+            <label for="inp-place">Property / Place Name (optional)</label>
+            <input type="text" id="inp-place" placeholder="e.g. Cibolo Creek Preserve" />
+          </div>
+          <div class="field">
+            <label for="inp-grts">NABat GRTS ID</label>
+            <input type="text" id="inp-grts" placeholder="e.g. 75090" />
+          </div>
+          <div class="field">
+            <label for="inp-quad">Quadrant</label>
+            <select id="inp-quad">
+              <option value="">Auto-detect</option>
+              <option value="NW">NW</option>
+              <option value="NE">NE</option>
+              <option value="SW">SW</option>
+              <option value="SE">SE</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inp-hours">Volunteer Hours (TPWD Summary)</label>
+            <input type="number" step="0.5" min="0" id="inp-hours" placeholder="e.g. 8" />
+          </div>
+          <div class="field wide">
+            <label for="inp-address">Landowner Mailing Address (use <code>$</code> for line break)</label>
+            <input type="text" id="inp-address" placeholder="e.g. 123 Oak Trail$San Antonio, TX 78255" />
+          </div>
+          <div class="field">
+            <label for="inp-split">Multi-Week Splitting</label>
+            <select id="inp-split">
+              <option value="single">Keep as single deployment</option>
+              <option value="gap">Auto-split by deployment gaps (&gt;2 nights)</option>
+              <option value="week">Split by Mon–Sun sampling weeks</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label>
+            <input type="checkbox" id="chk-sci-names" />
+            Include scientific names in Landowner Word report
+          </label>
+          <label>
+            <input type="checkbox" id="chk-tier-col" />
+            Add <code>SOP_LIKELIHOOD</code> &amp; <code>SURVEY_NIGHT</code> helper columns to cleaned CSV
+          </label>
+          <label title="Default classifies >=15 pulses & 0.600-0.749 as Possible so high-pulse calls don't rank below 5-14 pulse calls.">
+            <input type="checkbox" id="chk-strict-possible" />
+            Strict Possible cap (restrict Possible to 5–14 pulses only)
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <h2>SOP Analysis Results &amp; One-Click Exports</h2>
+            <p>
+              Hierarchical species rollup per TPWD Summary Report Directions (28 May 2026 thresholds).
+            </p>
+          </div>
+          <div class="btn-row" id="export-actions" style="display:none;">
+            <button type="button" class="btn" id="btn-export-tpwd">
+              Download TPWD Summary (.xlsx)
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-export-bundle">
+              Download Complete Package (.zip)
+            </button>
+          </div>
+        </div>
+
+        <div id="results-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TPWD CURATED GRTS SPECIES LOOKUP -->
+    <section id="tab-grts" class="tab-panel">
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <h2>TPWD Curated Species Lists by Chapter &amp; GRTS Cell (2026)</h2>
+            <p>
+              Based on NABat SAWG 1.0 amended by Texas State Bat Specialist Dr. Samantha Leivers.
+              Never add extra species outside this curated list when running KPro Auto-ID.
+            </p>
+          </div>
+          <span id="grts-count-label" style="font-size:0.84rem;color:var(--text-secondary);"></span>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="grts-chapter-select">TMN Chapter</label>
+            <select id="grts-chapter-select"></select>
+          </div>
+          <div class="field wide">
+            <label for="grts-search-input">Search by GRTS #, County, Quadrant, or Species Code</label>
+            <input
+              type="text"
+              id="grts-search-input"
+              placeholder="e.g. 75090, Bexar, SE, MORMEG..."
+            />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>GRTS_Quad / County</th>
+                <th>Add (+)</th>
+                <th>Subtract (−)</th>
+                <th>Final Curated KPro Checklist (6-letter)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="grts-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KALEIDOSCOPE PRO VS LITE & BATCH SCRIPT GENERATOR -->
+    <section id="tab-scripts" class="tab-panel">
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <h2>Can Free Kaleidoscope Lite Replace Kaleidoscope Pro?</h2>
+            <p>Honest protocol breakdown for chapters sharing a limited pool of KPro licenses.</p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h3>Kaleidoscope Lite (Free — Any Volunteer)</h3>
+            <ul>
+              <li><strong>Spectrogram Viewer &amp; Manual ID:</strong> Open cleaned <code>id.csv</code> + WAV files from Tab 1 to inspect calls and verify species visually.</li>
+              <li><strong>NABat Metadata Prep:</strong> Fill in the NABat Stationary Survey Metadata XML form and convert <code>.wac</code>/<code>.wav</code> files.</li>
+              <li><strong>Cannot Run Bat Auto-ID:</strong> Wildlife Acoustics locks North American Bat Auto-ID classifiers behind a Pro license, and TPWD/NABat requires NABat-validated Auto-ID (open-source models like BatDetect2 are UK-trained and not NABat-accepted).</li>
+            </ul>
+          </div>
+          <div class="compare-card">
+            <h3>Kaleidoscope Pro (Shared TNT Library License)</h3>
+            <ul>
+              <li><strong>Automate with <code>kaleidoscope-cli</code>:</strong> Generate a curated <code>settings.ini</code> + one-click script below so a license holder can batch-process all chapter sites unattended overnight.</li>
+              <li><strong>Maximize Shared License Time:</strong> Non-licensed volunteers stage SD cards, verify GRTS species lists, and run all post-KPro reporting here — the KPro license is only needed for the short Auto-ID pass!</li>
+              <li><strong>Companion Desktop App:</strong> For direct local disk cleanup, SD staging, and NABat WAV renaming on Win/Mac/Linux, run <code>python -m bat_analyzer</code> from the repository.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <h2>Cross-Platform KPro CLI Batch &amp; NOISE Cleanup Script Generator</h2>
+            <p>
+              Replaces both manual KPro GUI clicking and the SOP's R script for deleting NOISE
+              folders and macOS <code>._*</code> temp files.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-dl-kpro-zip">
+            Download Win/Mac/Linux Script Bundle (.zip)
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="script-site-label">Site Label (GRTS_Quad)</label>
+            <input type="text" id="script-site-label" value="75090_SE" />
+          </div>
+          <div class="field">
+            <label for="script-in-dir">Input WAV Folder Path</label>
+            <input type="text" id="script-in-dir" value="C:\BatData\WAV\75090_SE" />
+          </div>
+          <div class="field">
+            <label for="script-out-dir">Output KPro Folder Path</label>
+            <input type="text" id="script-out-dir" value="C:\BatData\KPro\75090_SE" />
+          </div>
+          <div class="field wide">
+            <label for="script-species">Curated KPro 6-Letter Species List (auto-filled from Tab 2)</label>
+            <input
+              type="text"
+              id="script-species"
+              value="ANTPAL, EPTFUS, LASBOR, LASCIN, LASFRA, LASINT, LASNOC, MORMEG, MYOVEL, NYCHUM, NYCMAC, PERSUB, TADBRA"
+            />
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <strong style="font-size:0.86rem;">Preview: <code>settings.ini</code> (for Kaleidoscope Pro CLI / Load Settings)</strong>
+          <pre class="script-box" id="preview-kpro-ini"></pre>
+        </div>
+
+        <div style="margin-top:16px;">
+          <strong style="font-size:0.86rem;">Preview: Cross-Platform NOISE Folder &amp; <code>._*</code> Cleanup Scripts (No R Required)</strong>
+          <pre class="script-box" id="preview-noise-script"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

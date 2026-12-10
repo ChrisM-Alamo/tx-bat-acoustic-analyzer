@@ -1,0 +1,36 @@
+kpro_code,nabat_code,aliases,common_name,scientific_name,acoustic_group,curation_note
+ANTPAL,ANPA,,Pallid Bat,Antrozous pallidus,,
+CHOMEX,CHME,,Mexican Long-tongued Bat,Choeronycteris mexicana,,
+CORRAF,CORA,,Rafinesque's Big-eared Bat,Corynorhinus rafinesquii,corynorhinus,Use COTO classifier in KPro when CORA is on the site list (ranges do not overlap).
+CORTOW,COTO,,Townsend's Big-eared Bat,Corynorhinus townsendii,corynorhinus,Use COTO classifier in KPro; check range vs. CORA.
+EPTFUS,EPFU,,Big Brown Bat,Eptesicus fuscus,,
+EUDMAC,EUMA,,Spotted Bat,Euderma maculatum,,
+EUMPER,EUPE,,Western Mastiff Bat,Eumops perotis,,
+IDIPHY,IDPH,,Allen's Big-eared Bat,Idionycteris phyllotis,,Removed from statewide TX lists (no confirmed TX records).
+LASBOR,LABO,,Eastern Red Bat,Lasiurus borealis,red_bat,"Distinguishing red bats (LABO, LAFR, LASE) acoustically often requires manual vetting; report as 'Red Bat' complex if multiple red bat species are on your site list."
+LASCIN,LACI,,Hoary Bat,Lasiurus cinereus,,
+LASEGA,LAEG,,Southern Yellow Bat,Lasiurus ega,yellow_bat,"Distinguishing yellow bats (LAEG, LAIN, LAXA) acoustically often requires manual vetting; report as 'Yellow Bat' complex if multiple yellow bat species are on your site list."
+LASFRA,LAFR,LASBLO|LABL,Western Red Bat,Lasiurus frantzii,red_bat,"Formerly Lasiurus blossevillii (LASBLO). Distinguishing red bats (LABO, LAFR, LASE) acoustically often requires manual vetting; report as 'Red Bat' complex if multiple red bat species are on your site list."
+LASINT,LAIN,,Northern Yellow Bat,Lasiurus intermedius,yellow_bat,"Distinguishing yellow bats (LAEG, LAIN, LAXA) acoustically often requires manual vetting; report as 'Yellow Bat' complex if multiple yellow bat species are on your site list."
+LASNOC,LANO,,Silver-haired Bat,Lasionycteris noctivagans,,
+LASSEM,LASE,,Seminole Bat,Lasiurus seminolus,red_bat,"Distinguishing red bats (LABO, LAFR, LASE) acoustically often requires manual vetting; report as 'Red Bat' complex if multiple red bat species are on your site list."
+LASXAN,LAXA,,Western Yellow Bat,Lasiurus xanthinus,yellow_bat,"Distinguishing yellow bats (LAEG, LAIN, LAXA) acoustically often requires manual vetting; report as 'Yellow Bat' complex if multiple yellow bat species are on your site list."
+LEPNIV,LENI,,Mexican Long-nosed Bat,Leptonycteris nivalis,,Federally endangered; rare Big Bend / Trans-Pecos visitor.
+MORMEG,MOME,,Ghost-faced Bat,Mormoops megalophylla,,
+MYOAUS,MYAU,,Southeastern Myotis,Myotis austroriparius,myotis,
+MYOCAL,MYCA,,California Myotis,Myotis californicus,myotis,
+MYOCIL,MYCI,,Western Small-footed Myotis,Myotis ciliolabrum,myotis,
+MYOEVO,MYEV,,Long-eared Myotis,Myotis evotis,myotis,Removed from TX lists (no confirmed TX records).
+MYOLUC,MYLU,,Little Brown Bat,Myotis lucifugus,myotis,
+MYOOCC,MYOC,,Southwestern Myotis,Myotis occultus,myotis,Removed from TX lists (single historical TX record).
+MYOSEP,MYSE,,Northern Long-eared Bat,Myotis septentrionalis,myotis,
+MYOTHY,MYTH,MUTH,Fringed Myotis,Myotis thysanodes,myotis,Removed from most TX chapter lists outside West TX / Trans-Pecos.
+MYOVEL,MYVE,,Cave Myotis,Myotis velifer,myotis,
+MYOVOL,MYVO,,Long-legged Myotis,Myotis volans,myotis,
+MYOYUM,MYYU,,Yuma Myotis,Myotis yumanensis,myotis,Removed from most TX chapter lists outside West TX / Rio Grande corridor.
+NYCFEM,NYFE,,Pocketed Free-tailed Bat,Nyctinomops femorosaccus,,
+NYCHUM,NYHU,,Evening Bat,Nycticeius humeralis,,
+NYCMAC,NYMA,,Big Free-tailed Bat,Nyctinomops macrotis,,Sporadic low-frequency detections; manual vetting recommended.
+PARHES,PAHE,,Canyon Bat,Parastrellus hesperus,,
+PERSUB,PESU,,Tricolored Bat,Perimyotis subflavus,,Proposed for federal listing (WNS-impacted).
+TADBRA,TABR,,Mexican Free-tailed Bat,Tadarida brasiliensis,,
